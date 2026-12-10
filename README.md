@@ -268,13 +268,4 @@ The application does not require a configured database or database setup.
 
 
 
-\*\*Student ID:\*\* 25WMR02126
-
-
-
-\*\*Programme:\*\* RIS3G6
-
-
-
-\*\*Supervisor:\*\* Ms. Siti Nadiah Binti Nain
 
