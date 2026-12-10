@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Email Detection</title>
+    <!-- Google Fonts & Bootstrap 5 & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .app-container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .main-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+            padding: 42px;
+        }
+
+        .hero-title {
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .section-label {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #1e293b;
+            text-transform: uppercase;
+        }
+
+        .sub-label {
+            font-size: 0.88rem;
+            color: #64748b;
+        }
+
+        .code-textarea {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            color: #1e293b;
+            padding: 16px;
+        }
+
+            .code-textarea::placeholder {
+                color: #94a3b8;
+                font-size: 0.90rem;
+            }
+
+        .divider-or {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 28px 0;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+            .divider-or::before, .divider-or::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1.5px solid #e2e8f0;
+            }
+
+            .divider-or:not(:empty)::before {
+                margin-right: 1.2em;
+            }
+
+            .divider-or:not(:empty)::after {
+                margin-left: 1.2em;
+            }
+
+        .upload-dashed-box {
+            border: 2px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 32px 20px;
+            text-align: center;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+            .upload-dashed-box:hover {
+                border-color: #2563eb;
+                background-color: #f8fafc;
+            }
+
+        .btn-primary-custom {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.2s;
+        }
+
+            .btn-primary-custom:hover {
+                background-color: #1d4ed8;
+                border-color: #1d4ed8;
+                transform: translateY(-1px);
+            }
+
+        .privacy-box {
+            background-color: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 18px 22px;
+            font-size: 0.92rem;
+            color: #334155;
+            line-height: 1.55;
+        }
+
+        /* 评分盒 */
+        .score-box {
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .score-box.score-danger {
+                border: 2px solid #fecaca;
+                background-color: #fff5f5;
+            }
+
+            .score-box.score-warning {
+                border: 2px solid #fef08a;
+                background-color: #fefce8;
+            }
+
+            .score-box.score-success {
+                border: 2px solid #bbf7d0;
+                background-color: #f0fdf4;
+            }
+
+        .score-title {
+            font-size: 0.95rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .score-danger .score-value {
+            color: #dc2626;
+        }
+
+        .score-warning .score-value {
+            color: #d97706;
+        }
+
+        .score-success .score-value {
+            color: #16a34a;
+        }
+
+        .risk-pill {
+            display: inline-block;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 6px 24px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+            .risk-pill.pill-danger {
+                background-color: #fee2e2;
+                color: #b91c1c;
+            }
+
+            .risk-pill.pill-warning {
+                background-color: #fef3c7;
+                color: #b45309;
+            }
+
+            .risk-pill.pill-success {
+                background-color: #dcfce7;
+                color: #15803d;
+            }
+
+        /* 结构化规则详细卡片 */
+        .rule-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .rule-weight-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #dc2626;
+            background-color: #fee2e2;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .rule-evidence-box {
+            background-color: #f8fafc;
+            border-left: 3px solid #64748b;
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.88rem;
+            color: #334155;
+            word-break: break-all;
+            margin: 8px 0;
+        }
+
+        .rule-detail-row {
+            font-size: 0.90rem;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5 app-container">
+
+        <!-- 页面顶部主标题区域 -->
+        <div class="text-center mb-5">
+            <h1 class="hero-title mb-3" id="mainTitle">Phishing Email Detection</h1>
+            <p class="hero-subtitle mb-0 px-2" id="mainSubtitle">
+                Submit an email to analyse for potential phishing. Paste the raw email text, headers, or upload an .eml file below to instantly evaluate threat vectors, sender authenticity, and embedded links.
+            </p>
+        </div>
+
+        <!-- ======================= 视图 1: 输入表单界面 ======================= -->
+        <div id="inputView">
+            <div class="main-card mb-4">
+                <form id="emailForm">
+                    <!-- [01] 文本粘贴区 -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="section-label">[01] PASTE EMAIL TEXT</span>
+                        <span class="sub-label">Raw content & headers supported</span>
+                    </div>
+                    <textarea class="form-control code-textarea" id="rawEmailInput" name="raw_email" rows="8"
+                              placeholder="Delivered-To: victim@target-domain.com
+Received: from mail.suspicious-origin.xyz (unverified [192.168.4.12])
+Subject: CRITICAL SECURITY ALERT: Immediate verification required!
+[ Paste raw email body and full trace headers here ]"></textarea>
+
+                    <!-- 分割线 OR -->
+                    <div class="divider-or">OR</div>
+
+                    <!-- [02] 文件上传区 -->
+                    <div class="mb-2">
+                        <span class="section-label">[02] UPLOAD .EML FILE</span>
+                    </div>
+                    <div class="upload-dashed-box mb-4">
+                        <input type="file" id="emlFileInput" name="eml_file" accept=".eml" class="form-control mb-2" style="max-width: 420px; margin: 0 auto; font-size: 0.95rem; padding: 10px;">
+                        <div class="text-muted" style="font-size: 0.85rem;">Maximum file size: 10 MB · Supports standard .eml file</div>
+                    </div>
+
+                    <!-- 提交检测长按钮 -->
+                    <button type="submit" class="btn btn-primary-custom w-100" id="submitBtn">
+                        <i class="bi bi-shield-lock-fill me-2"></i> Analyse Email
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ======================= 视图 2: 结果详情界面 ======================= -->
+        <div id="resultView" style="display: none;">
+            <div class="main-card mb-4">
+                <!-- 计分盒 -->
+                <div class="rule-card mb-4">
+                    <h6 class="fw-bold mb-3">Email Summary</h6>
+                    <p class="mb-2">
+                        <strong>Subject:</strong>
+                        <span id="summarySubject"></span>
+                    </p>
+                    <p class="mb-2">
+                        <strong>Sender:</strong>
+                        <span id="summarySender"></span>
+                    </p>
+                    <p class="mb-2">
+                        <strong>Reply-To:</strong>
+                        <span id="summaryReplyTo"></span>
+                    </p>
+                    <p class="mb-0">
+                        <strong>Attachments:</strong>
+                        <span id="summaryAttachments"></span>
+                        &nbsp; | &nbsp;
+                        <strong>Extracted Links:</strong>
+                        <span id="summaryLinks"></span>
+                    </p>
+                </div>
+
+                <div class="score-box" id="scoreBoxContainer">
+                    <div class="score-title">Cumulative Threat Score</div>
+                    <div class="score-value my-2">
+                        <span id="scoreVal">0</span><span class="text-muted" style="font-size: 1.8rem; font-weight: 500;"> / 100</span>
+                    </div>
+                    <div>
+                        <span id="riskPillBadge" class="risk-pill">HIGH RISK</span>
+                    </div>
+                </div>
+               
+                <div class="alert alert-light border mb-4" id="overallAdvice">
+                    <strong>Overall Recommendation:</strong>
+                    <span id="overallAdviceText"></span>
+                </div>
+
+                <!-- 触发规则标题栏 -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-label">DETECTED INDICATORS</span>
+                    <span class="sub-label fw-semibold" id="rulesCountSummary">0 Heuristic Rules Triggered</span>
+                </div>
+
+                <!-- 规则条目挂载容器 -->
+                <div id="rulesContainer" class="mb-4"></div>
+
+                <!-- 返回重测按钮 -->
+                <button type="button" class="btn btn-primary-custom w-100" id="resetBtn">
+                    <i class="bi bi-arrow-clockwise me-2"></i> Analyse Another Email
+                </button>
+            </div>
+        </div>
+
+        <!-- 底部隐私保护说明条 -->
+        <div class="privacy-box d-flex align-items-start gap-3">
+            <i class="bi bi-shield-fill-check text-primary fs-5 mt-1"></i>
+            <div>
+                <strong>Privacy Notice:</strong> Email content is processed temporarily for analysis and is not persistently stored. All trace data and attachments are processed strictly in-memory and immediately destroyed post-evaluation.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const inputView = document.getElementById('inputView');
+        const resultView = document.getElementById('resultView');
+        const mainTitle = document.getElementById('mainTitle');
+        const mainSubtitle = document.getElementById('mainSubtitle');
+        const emailForm = document.getElementById('emailForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        emailForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analysing...';
+
+            const formData = new FormData(this);
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const assessment = data.assessment;
+                    document.getElementById('overallAdviceText').textContent =
+                        assessment.advice;
+
+                    const features = data.features;
+
+                    document.getElementById('summarySubject').textContent =
+                        features.subject;
+
+                    document.getElementById('summarySender').textContent =
+                        features.sender;
+
+                    document.getElementById('summaryReplyTo').textContent =
+                        features.reply_to;
+
+                    document.getElementById('summaryAttachments').textContent =
+                        features.attachments_count;
+
+                    document.getElementById('summaryLinks').textContent =
+                        features.links_count;
+
+                    // 1. 切换主标题文案
+                    mainTitle.textContent = 'Analysis Results';
+                    mainSubtitle.textContent = 'Evaluated threat vectors, sender authenticity, and lexical indicators derived from rule-based detection. Review the cumulative score and plain-language indicators below.';
+
+                    // 2. 填充评分和药丸标签
+                    document.getElementById('scoreVal').textContent = assessment.score;
+                    const pill = document.getElementById('riskPillBadge');
+                    const scoreBox = document.getElementById('scoreBoxContainer');
+                    
+
+                    scoreBox.className = 'score-box';
+                    pill.className = 'risk-pill';
+
+                    if (assessment.score < 30) {
+                        scoreBox.classList.add('score-success');
+                        pill.classList.add('pill-success');
+                        pill.textContent = 'LOW RISK';
+                    } else if (assessment.score < 70) {
+                        scoreBox.classList.add('score-warning');
+                        pill.classList.add('pill-warning');
+                        pill.textContent = 'MEDIUM RISK';
+                    } else {
+                        scoreBox.classList.add('score-danger');
+                        pill.classList.add('pill-danger');
+                        pill.textContent = 'HIGH RISK';
+                    }
+
+                    // 3. 填充结构化规则清单（带证据、原因、防范建议）
+                    const container = document.getElementById('rulesContainer');
+                    container.innerHTML = '';
+                    const rules = assessment.triggered_rules;
+                    document.getElementById('rulesCountSummary').textContent = `${rules.length} Heuristic Rules Triggered`;
+
+                    if (rules.length === 0) {
+                        const emptyCard = document.createElement('div');
+                        emptyCard.className = 'rule-card text-center text-success py-4';
+
+                        const titleEl = document.createElement('strong');
+                        titleEl.className = 'fs-6 d-block';
+                        titleEl.textContent = '✓ No Suspicious Indicators Triggered';
+
+                        const subEl = document.createElement('div');
+                        subEl.className = 'small text-muted mt-1';
+                        subEl.textContent = 'This email does not violate any heuristic thresholds.';
+
+                        emptyCard.appendChild(titleEl);
+                        emptyCard.appendChild(subEl);
+                        container.appendChild(emptyCard);
+                    } else {
+                        rules.forEach((rule, idx) => {
+                            const card = document.createElement('div');
+                            card.className = 'rule-card';
+
+                            // 顶部标题与权重徽章
+                            const header = document.createElement('div');
+                            header.className = 'd-flex justify-content-between align-items-center mb-2';
+
+                            const titleSpan = document.createElement('span');
+                            titleSpan.className = 'fw-bold text-dark fs-6';
+                            titleSpan.textContent = `${idx + 1}. ${rule.name}`;
+
+                            const badgeSpan = document.createElement('span');
+                            badgeSpan.className = 'rule-weight-badge';
+                            badgeSpan.textContent = `Weight: +${rule.weight}`;
+
+                            header.appendChild(titleSpan);
+                            header.appendChild(badgeSpan);
+
+                            // 证据框
+                            const evidenceBox = document.createElement('div');
+                            evidenceBox.className = 'rule-evidence-box';
+                            const evidenceLabel = document.createElement('strong');
+                            evidenceLabel.textContent = 'Evidence Detected: ';
+                            evidenceBox.appendChild(evidenceLabel);
+                            evidenceBox.appendChild(document.createTextNode(rule.evidence || rule.desc || ''));
+
+                            // 原因说明
+                            const whyRow = document.createElement('div');
+                            whyRow.className = 'rule-detail-row text-secondary';
+                            const whyLabel = document.createElement('strong');
+                            whyLabel.className = 'text-dark';
+                            whyLabel.textContent = 'Why it is suspicious: ';
+                            whyRow.appendChild(whyLabel);
+                            whyRow.appendChild(document.createTextNode(rule.why || rule.desc || ''));
+
+                            // 潜在威胁
+                            const riskRow = document.createElement('div');
+                            riskRow.className = 'rule-detail-row text-danger-emphasis';
+                            const riskLabel = document.createElement('strong');
+                            riskLabel.className = 'text-danger';
+                            riskLabel.textContent = 'Potential Threat: ';
+                            riskRow.appendChild(riskLabel);
+                            riskRow.appendChild(document.createTextNode(rule.risk || 'Risk of credential phishing or unauthorized redirection.'));
+
+                            // 防范建议
+                            const adviceRow = document.createElement('div');
+                            adviceRow.className = 'rule-detail-row text-muted small mt-2 pt-2 border-top';
+                            const adviceLabel = document.createElement('strong');
+                            adviceLabel.className = 'text-primary';
+                            adviceLabel.textContent = 'Recommended Action: ';
+                            adviceRow.appendChild(adviceLabel);
+                            adviceRow.appendChild(document.createTextNode(rule.advice || 'Verify the source through another channel.'));
+
+                            card.appendChild(header);
+                            card.appendChild(evidenceBox);
+                            card.appendChild(whyRow);
+                            card.appendChild(riskRow);
+                            card.appendChild(adviceRow);
+                            container.appendChild(card);
+                        });
+                    }
+                
+
+                    // 4. 显示结果视图
+                    inputView.style.display = 'none';
+                    resultView.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Analysis failed: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-shield-lock-fill me-2"></i> Analyse Email';
+            }
+        });
+
+        // 重测交互
+        resetBtn.addEventListener('click', function () {
+            emailForm.reset();
+            resultView.style.display = 'none';
+            inputView.style.display = 'block';
+
+            mainTitle.textContent = 'Phishing Email Detection';
+            mainSubtitle.textContent = 'Submit an email to analyse for potential phishing. Paste the raw email text, headers, or upload an .eml file below to instantly evaluate threat vectors, sender authenticity, and embedded links.';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
