@@ -157,26 +157,26 @@ The application's input page will be displayed.
 
 The project includes an evaluation script named `evaluate.py` for preliminary quantitative evaluation of the rule-based detection mechanism.
 
-The script uses the following CSV datasets:
+The evaluation uses four CSV datasets:
 
 - `phishing_email.csv`
 - `SpamAssasin.csv`
 - `Nigerian_Fraud.csv`
 - `Nazario.csv`
 
-These dataset files are not included in this repository. Users must obtain the datasets separately and ensure that their usage complies with the relevant licences and distribution terms.
+The original dataset files are not included in this public repository. They are provided separately to the project supervisor in a ZIP archive named `csv.zip`.
 
-Place the required CSV files in the project root directory before running the evaluation script.
+After extracting the archive, place all four CSV files in the project root directory, where `evaluate.py` is located.
 
-Execute the following command:
+Run the following command to execute the evaluation:
 
 ```bash
 python evaluate.py
 ```
 
-The evaluation script compares different score thresholds and calculates metrics such as Accuracy, Precision, Recall, F1-score, False Positive Rate and False Negative Rate.
+The evaluation script compares different score thresholds and calculates Accuracy, Precision, Recall, F1-score, False Positive Rate and False Negative Rate.
 
-Note: Some datasets contain phishing samples only. Therefore, False Positive Rate cannot be calculated for those datasets.
+Note: Some datasets contain phishing samples only. Therefore, the False Positive Rate cannot be calculated for those datasets.
 
 ## 10. System Constraints and Limitations
 
